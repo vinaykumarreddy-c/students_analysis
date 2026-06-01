@@ -1,0 +1,11 @@
+id,date,team1,team2,winner,player_of_match,venue
+1,2025-03-22,RCB,CSK,RCB,Virat Kohli,M. Chinnaswamy Stadium
+2,2025-03-23,MI,GT,MI,Rohit Sharma,Wankhede Stadium
+3,2025-03-24,SRH,KKR,SRH,Travis Head,Rajiv Gandhi Stadium
+4,2025-03-25,DC,PBKS,PBKS,Shikhar Dhawan,Arun Jaitley Stadium
+5,2025-03-26,RR,LSG,RR,Sanju Samson,Sawai Mansingh Stadium
+6,2025-03-27,CSK,MI,CSK,MS Dhoni,Chepauk Stadium
+7,2025-03-28,RCB,SRH,RCB,Faf du Plessis,M. Chinnaswamy Stadium
+8,2025-03-29,KKR,GT,KKR,Andre Russell,Eden Gardens
+9,2025-03-30,PBKS,RR,RR,Jos Buttler,PCA Stadium
+10,2025-03-31,LSG,DC,LSG,KL Rahul,Ekana Stadium
