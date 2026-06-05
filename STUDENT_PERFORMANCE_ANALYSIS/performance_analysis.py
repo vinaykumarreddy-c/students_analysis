@@ -1,171 +1,78 @@
-from turtle import st
-import matplotlib.pyplot as plt
 import pandas as pd
+import matplotlib.pyplot as plt
 
-students = pd.read_csv("STUDENT_PERFORMANCE_ANALYSIS/Students.csv")
-attendance = pd.read_csv("STUDENT_PERFORMANCE_ANALYSIS/Attendance.csv")
+df = pd.read_csv('C:\\Users\\cvina\\Documents\\Pandas\\STUDENT_PERFORMANCE_ANALYSIS\\students.csv')
 
-print("\n" + "=" * 70)
-print("         STUDENT PERFORMANCE ANALYSIS REPORT")
-print("=" * 70)
-print()
+print(" STUDENT PERFORMANCE ANALYSIS ".center(100, '*'))
+print("=" * 100)
 print()
 
-print("  [1] TOTAL STUDENTS ANALYZED  ".center(50,"*"))
-print("-" * 40)
-print(students.to_string())
+print(" STARTING FIRST 5 ROWS OF THE DATASET ".center(100, '-'))
+print(df.head())
+print("=" * 100)
 print()
 print()
 
-print("  [2] FIRST 5 ROWS  ".center(50,"*"))
-print("-" * 40)
-print(students.head().to_string())
-print()
-
-print("  [3] LAST 5 ROWS  ".center(50,"*"))
-print("-" * 40)
-print(students.tail().to_string())
+print(" DATASET INFORMATION ".center(100, '-'))
+print(df.info())    
+print("=" * 100)
 print()
 print()
 
-print("  [4] DATA INFO  ".center(50,"*"))
-print("-" * 40)
-print(students.info())
+print(" STUDENT SCORE HIGH MARKS ".center(100, '-'))
+top_students = df.sort_values(by="Marks", ascending=False).head(5)
+print(top_students)
+print("=" * 100)
 print()
 print()
 
-print("  [5] DESCRIPTIVE STATISTICS  ".center(50,"*"))
-print("-" * 40)
-print(students.describe().to_string())
+print(" STUDENT SCORES LOW MARKS ".center(100, '-'))
+bottom_students = df.sort_values(by="Marks", ascending=True).head(5)
+print(bottom_students)
+print("=" * 100)
 print()
 print()
 
-print(" [6] NULL VALUE ".center(50,"*"))
-print("-" * 40)
-print(students.isnull().sum().to_string())
+print(" AVERAGE MARKS OF STUDENTS ".center(100, '-'))
+average_marks = df.sort_values(by="Marks", ascending=False)['Marks'].mean()
+print(average_marks)
+print("=" * 100)
 print()
 print()
 
-print ( " [7] FILL MISSING VALUES ".center(50,"*"))
-print("-" * 40)
-students["Age"] = students["Age"].fillna(students["Age"].mean())
-print(students)
+print(" THE NULL VALUES IN THE DATASET ".center(100, '-'))
+print(df.isnull().sum())
+print("=" * 100)
 print()
 print()
 
-print(" [8] REMOVE DUBLICATE VALUES ".center(50,"*"))
-print("-" * 40)
-students.drop_duplicates(inplace=True)
-print(students)
+print(" MORE STUDENTS IN THE CITY ".center(100, '-'))
+print(df['City'].value_counts())
+print("=" * 100)
 print()
 print()
 
-print(" [9] ILOC METHOD ".center(50,"*"))
-print("-" * 40)
-print(students.iloc[0:5])
+print(" DIPARTMENT BEST PERFORMED STUDENTS ".center(100, '-'))
+best_department = df.groupby('Department')['Marks'].mean().sort_values(ascending=False)
+print(best_department)
+print("=" * 100)
 print()
 print()
 
-print(" [10] LOC METHOD ".center(50,"*"))
-print("-" * 40) 
-print(students.loc[
-    students["Marks"] > 85,
-      ["Name", "Marks"]
-    ]
-)
-print()
-print()
+print(" Create Grades Automatically ".center(100, '-'))
+def assign_grade(marks):
+    if marks >= 90:
+        return 'A'
+    elif marks >= 80 and marks < 90:
+        return 'B'
+    elif marks >= 70 and marks < 80:
+        return 'C'
+    elif marks >= 60 and marks < 70:
+        return 'D'
+    else:
+        return 'F'
+df['Grade'] = df['Marks'].apply(assign_grade)
+print(df[['Student_ID', 'Name', 'Age', 'City', 'Math', 'Science', 'English', 'Department', 'Marks', 'Grade']])
 
-print(" [11] MEAN MARKS ".center(50,"*"))
-print("-" * 40)
-print(students["Marks"].mean())
-print()
-print()
-
-print(" [12] MEDIAN MARKS ".center(50,"*"))
-print("-" * 40)
-print(students["Marks"].median())
-print()
-print()
-
-print(" [13] MODE MARKS ".center(50,"*"))
-print("-" * 40)
-print("MARKS :" + str(students["Marks"].mode().iloc[0]))
-print()
-print()
-
-print(" [14] SORT VALUES ".center(50,"*"))
-print("-" * 40)
-sorted_students = students.sort_values(
-    by="Marks",
-    ascending=False
-)
-
-print("\nTOP STUDENTS")
-
-print(
-    sorted_students[
-        ["Name", "Marks"]
-    ]
-)
-print()
-print()
-
-print(" [15] GROUP BY ".center(50,"*"))
-print("-" * 40)
-print(students.groupby("Department")["Marks"].mean().to_string())
-print()
-print()
-
-
-print(" [16] VALUE COUNTS ".center(50,"*"))
-print("-" * 40)
-print("\nSTUDENTS PER DEPARTMENT")
-print(students["Department"].value_counts())
-print()
-print()
-
-print(" [17] MERGE DATAFRAMES ".center(50,"*"))
-print("-" * 40)
-merg = pd.merge(students, attendance, on="StudentID")
-print(merg)
-print()
-print()
-
-new_students = pd.DataFrame({
-    "StudentID":[107],
-    "Name":["Rahul"],
-    "Department":["MECH"],
-    "Age":[22],
-    "Marks":[80]
-})
-
-combined_df = pd.concat(
-    [students, new_students],
-    ignore_index=True
-)
-
-print("\nAFTER CONCAT")
-
-print(combined_df)
-combined_df.to_csv(
-    "cleaned_students.csv",
-    index=False
-)
-
-print("\n" + "=" * 70)
-print("  GRAPHICAL ANALYSIS ".center(70,"*"))
-print("=" * 70)
-dept_marks = students.groupby("Department")["Marks"].mean()
-
-dept_marks.plot(kind="bar")
-
-plt.title("Average Marks by Department")
-plt.xlabel("Department")
-plt.ylabel("Average Marks")
-
-plt.show()
-
-print("\nFILE SAVED SUCCESSFULLY")
-
+df.to_csv("std.csv")
 
